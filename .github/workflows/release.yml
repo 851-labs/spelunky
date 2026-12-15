@@ -194,7 +194,7 @@ jobs:
           scripts/web --package "$RUNNER_TEMP/web/spelunky-web-$TAG.tar.gz"
       # What the site's build does with it, so a tarball it would reject is never published. The site is
       # built with Vite, so it needs Node: the version Workers Builds uses for it.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: site/.node-version
       - run: |
@@ -560,7 +560,7 @@ jobs:
       # Asking for exactly these fails here if the App's installation lacks one.
       - id: app
         if: steps.credential.outputs.kind == 'app'
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
